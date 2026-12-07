@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uang yang biaya masuknya hanya naik — catatan tentang Assetrix</title>
+<meta name="description" content="Penjelasan dalam bahasa Indonesia tentang protokol Assetrix: koridor harga, redemption yang netral, perlindungan backing, dan voting dengan membakar token.">
+<style>
+body{font-family:Georgia,serif;max-width:640px;margin:0 auto;padding:24px 18px;line-height:1.65;color:#1c2733}
+h1{font-size:1.6em;line-height:1.3}
+h2{font-size:1.2em;margin-top:1.6em}
+a{color:#12395c}
+.note{border-left:3px solid #c9a227;padding:8px 12px;background:#fbf7ea;font-size:.92em}
+.tag{color:#6b7a8c;font-size:.9em}
+footer{margin-top:2em;border-top:1px solid #ddd;padding-top:12px;font-size:.9em;color:#6b7a8c}
+</style>
+</head>
+<body>
+<p class="note">Situs ini dibuat oleh seorang peserta program Early Birds — <strong>bukan situs resmi proyek</strong>. Situs resmi proyek ini adalah <a href="https://assetrix.org/" rel="sponsored">assetrix.org</a>.</p>
+<p class="tag">#AssetrixEarlyBirds</p>
+
+<h1>Uang yang biaya masuknya hanya naik</h1>
+<p>Assetrix adalah protokol di jaringan Arbitrum One yang menerbitkan token bernama ASTRX. Idenya sederhana dan aneh pada saat yang sama: harga untuk mencetak token baru — yang disebut mint price atau biaya masuk — hanya naik dan tidak pernah turun. Harga pasar tokennya bebas bergerak; yang diatur kontrak hanyalah harga mencetaknya.</p>
+
+<h2>Koridor harga: dua batas, pasar di tengah</h2>
+<p>Harga pasar ASTRX berada di dalam sebuah koridor. Batas bawahnya adalah backing per token: bagian cadangan (reserve) yang jatuh ke setiap token beredar, yaitu total cadangan dibagi jumlah token. Batas atasnya adalah biaya masuk saat ini. Arbitrase menjaga kedua batas itu tanpa perlu campur tangan siapa pun: kalau harga pasar jauh di atas biaya masuk, mencetak lebih murah daripada membeli; kalau harga pasar jatuh di bawah backing lebih dari besarnya fee, membeli lalu menebus (redeem) menjadi menguntungkan. Di mana tepatnya harga berada di dalam koridor adalah urusan pasar — dan harga itu bisa jatuh.</p>
+<p>Sumber: <a href="https://assetrix.org/price-corridor/">assetrix.org/price-corridor/</a>, White Paper 2.6 §3.4.</p>
+
+<h2>Keluar tidak merugikan yang tinggal</h2>
+<p>Bagian yang paling menarik bagi saya adalah redemption — menukar token kembali menjadi bagian cadangan. Penebusan itu netral: orang yang keluar menerima tepat bagiannya yang proporsional dari cadangan, dikurangi fee redemption. Cadangan menyusut dengan persentase yang sama seperti jumlah token menyusut, jadi backing per token milik orang yang tinggal tidak berubah. Tidak ada keharusan antre, dan tidak ada suara atau peran apa pun yang bisa menutup pintu keluar ini.</p>
+<p>Fee redemption sendiri tidak diambil siapa pun: fee itu tetap tinggal di cadangan, sehingga setiap penebusan justru sedikit menaikkan backing per token bagi yang tinggal. Besarnya fee default 0,9 persen, dan fee itu dikalikan sebuah pengali (multiplier) yang membesar saat backing sedang turun dari rekornya: pengali 1 tanpa drawdown, 1,618 pada drawdown 38,2 persen, dan 2,618 pada 61,8 persen. Jadi keluar justru lebih mahal tepat ketika cadangan sedang lemah. Sumber: <a href="https://assetrix.org/articles/how-redemption-works/">assetrix.org/articles/how-redemption-works/</a>, White Paper 2.6 §5.2 dan §7.2.</p>
+
+<h2>Perlindungan backing: lantai yang tidak boleh jebol</h2>
+<p>Backing per token tidak boleh jatuh lebih dari batas yang diizinkan dari rekor tertingginya. Batas default-nya 61,8 persen — perlindungan terhadap bencana saja — dan pemegang token bisa memperketatnya lewat vote menjadi 50, lalu 38,2, lalu 23,6 persen. Penutupan posisi (closing) yang akan menurunkan backing dibatasi: satu penutupan hanya boleh memakai paling banyak 38,2 persen dari headroom di atas ambang batas, sehingga ambang itu didekati tetapi tidak pernah ditembus oleh penutupan.</p>
+<p>Sebaliknya, penutupan posisi yang menaikkan backing tidak pernah dikenai fee — malah diberi hadiah berupa voting credits sejumlah token yang diterima. Penutupan yang menurunkan backing membayar dilution fee, default 5,6 persen dari besarnya dilusi. Sumber: <a href="https://assetrix.org/backing-protection/">assetrix.org/backing-protection/</a>, White Paper 2.6 §7.3–§8.</p>
+
+<h2>Posisi: menabung tanpa risiko nominal</h2>
+<p>Untuk masuk, seseorang menyetor jaminan (collateral) dan menerima sebuah posisi — token NFT yang memegang jaminannya sendiri pada harga masuknya sendiri. Posisi itu bisa ditebus kapan saja dan jaminannya kembali penuh, tanpa fee, dalam mata uang aslinya. Itu kewajiban protokol kepada pembuat posisi dan tidak bisa diubah oleh vote. Jadi menabung lewat posisi tidak membawa risiko nominal: biayanya hanyalah opportunity cost dari modal yang mengendap. Risiko pasar baru muncul ketika posisi ditutup menjadi token ASTRX yang bisa diperdagangkan. Sumber: White Paper 2.6 §2.1 dan §5.1.</p>
+
+<h2>Biaya masuk: kurva Fase 1, lalu laju Fase 2</h2>
+<p>Pada Fase 1, biaya masuk mengikuti kurva yang dipublikasikan penuh: dari 0,001 dolar untuk token pertama sampai 200 dolar untuk token ke-seratus-juta, dalam sepuluh tahap yang masing-masing berisi sepuluh juta token. Total modal untuk menempuh seluruh kurva adalah 1,54 miliar dolar — tetapi itu bukan syarat: mulai tahap keempat, pemegang token bisa memilih mengakhiri Fase 1 lebih awal lewat vote. Pada Fase 2, biaya masuk menjadi fungsi waktu dan tumbuh pada laju dari tangga tetap: 5,6, 9, 14,5, 23,6, 38,2, 50, 61,8, 100, dan 161,8 persen per tahun. Laju itu digerakkan oleh regulator otomatis berdasarkan arus masuk, atau langsung oleh vote pemegang. Sumber: <a href="https://assetrix.org/cost-of-entry/">assetrix.org/cost-of-entry/</a>, White Paper 2.6 §3.</p>
+
+<h2>Suara yang dibayar dengan membakar</h2>
+<p>Parameter protokol — fee, tingkat perlindungan, laju pertumbuhan, mata uang jaminan yang diterima — diputuskan oleh pemegang token lewat vote. Satu suara berharga sebesar backing per token, dan suara itu dibayar dengan membakar: token yang dipakai untuk memilih musnah selamanya, sementara jaminannya tetap di cadangan untuk semua orang. Karena suara tidak gratis, tidak ada pengaruh gratis di sistem ini; dan setiap vote yang dibakar justru menaikkan backing semua pemegang. Voting credits, yang diperoleh dari menutup posisi yang menaikkan backing, bisa dipakai untuk memilih tanpa membakar token — tetapi credits-nya sendiri yang terbakar. Sumber: <a href="https://assetrix.org/governance/">assetrix.org/governance/</a>, White Paper 2.6 §9.</p>
+
+<h2>Yang tidak dijanjikan</h2>
+<p>Protokol ini tidak membayar yield dan tidak menjanjikan apa pun tentang harga pasar. Angka 200 dolar dan 161,8 persen per tahun adalah batas atas seberapa cepat biaya masuk boleh naik, bukan imbal hasil. Harga pasar bisa jatuh sampai ke lantai backing. Kontraknya immutable: tidak ada proxy, tidak ada upgrade, dan tidak ada jeda global yang bisa menghentikan operasi. Itu juga berarti bug yang ditemukan setelah deploy tidak bisa ditambal — karena itulah pengecekan dilakukan sebelum, bukan sesudah. Sumber: White Paper 2.6 §1, §13, dan <a href="https://assetrix.org/documents">assetrix.org/documents</a>.</p>
+
+<p><a href="https://assetrix.org/"><img src="banner.svg" alt="Roda ratchet — biaya masuk hanya naik" width="220" height="220"></a></p>
+
+<footer>
+<p>Sumber utama tulisan ini: White Paper 2.6 dan dokumen di <a href="https://assetrix.org/" rel="sponsored">assetrix.org</a>. Ditulis dengan kata-kata sendiri oleh peserta Early Birds. #AssetrixEarlyBirds</p>
+</footer>
+</body>
+</html>
