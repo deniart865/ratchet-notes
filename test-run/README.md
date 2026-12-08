@@ -3,6 +3,12 @@
 Test wallet (testnet only): `0xe73B91C56A18B4406200688c6Df1A5E9844b20B1`
 Network: Arbitrum Sepolia (chain 421614). Full machine-readable evidence: [test-run-log.json](./test-run-log.json)
 
+![Test wallet screenshot](./wallet-screenshot.png)
+
+## Report text (as submitted)
+
+Assetrix Early Birds test run, December 2026, on Arbitrum Sepolia. Test wallet 0xe73B91C56A18B4406200688c6Df1A5E9844b20B1. The run started with a 0.05 Sepolia ETH drip that landed on Sepolia mainnet and was bridged to Arbitrum Sepolia as 0.045 ETH, which paid all test gas. I ran the full route: drew 10,000 tUSDC from the in-contract faucet, approved tUSDC to the core, minted a position with 1,000 tUSDC (position 51), split it into two halves (positions 52 and 53), redeemed the first half and closed the second. Redeem returned 492.68 tUSDC in full with no fee, matching the white paper section 5.1. Close returned 9,775.88 ASTRX plus the same amount in voting credits, and backing rose from 0.00614517 to 0.00617105, matching sections 7.3 and 7.4. Three things I learned: the faucet draw must be called through the token contract, the split must go through the core contract, and a split burns the old position id and mints fresh ones. The vote step could not run because the EarlyPhase2 window is not open in cycle 1, so I cast no vote rather than move a live parameter. The screenshot in this report shows the test wallet address. #AssetrixEarlyBirds
+
 ## What was run
 
 1. **Draw** 10,000 tUSDC from the in-contract faucet — [tx](https://sepolia.arbiscan.io/tx/0x1b7378831c986e39a728a4f88deebb3f8d6e86192a0b090eda7fb47fe1675732) (block 335878611)
