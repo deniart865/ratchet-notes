@@ -1,0 +1,203 @@
+{
+  "wallet": "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+  "chain": 421614,
+  "network": "Arbitrum Sepolia",
+  "program": "Assetrix Early Birds — December 2026 test run",
+  "startedAt": "2026-12-08T00:08:00Z",
+  "finishedAt": "2026-12-08T00:12:22.396Z",
+  "steps": [
+    {
+      "step": "eth-balance",
+      "eth": "0.045"
+    },
+    {
+      "step": "chain-state-before",
+      "mintPrice": "0.050391339",
+      "backing": "0.00614439401657433",
+      "issuanceCount": "20315893.751343768148423752",
+      "stage": "2",
+      "cycle": "1"
+    },
+    {
+      "step": "faucet-state",
+      "dailyLimit": "1200000.0",
+      "remainingToday": "1200000.0"
+    },
+    {
+      "step": "faucet-draw-tusdc",
+      "hash": "0x1b7378831c986e39a728a4f88deebb3f8d6e86192a0b090eda7fb47fe1675732",
+      "url": "https://sepolia.arbiscan.io/tx/0x1b7378831c986e39a728a4f88deebb3f8d6e86192a0b090eda7fb47fe1675732"
+    },
+    {
+      "step": "faucet-draw-tusdc-receipt",
+      "block": 335878611,
+      "status": 1,
+      "gasUsed": "80941"
+    },
+    {
+      "step": "tusdc-balance-after-draw",
+      "tusdc": "10000.0"
+    },
+    {
+      "step": "approve-tusdc",
+      "hash": "0x73ad8220393a451be205357a5688db50cd0b48812a302936acef8ce4ccac7d0c",
+      "url": "https://sepolia.arbiscan.io/tx/0x73ad8220393a451be205357a5688db50cd0b48812a302936acef8ce4ccac7d0c"
+    },
+    {
+      "step": "approve-tusdc-receipt",
+      "block": 335878631,
+      "status": 1,
+      "gasUsed": "45971"
+    },
+    {
+      "step": "fee-rate",
+      "feeRateBps": "14000000000000000"
+    },
+    {
+      "step": "mint-position",
+      "hash": "0x6895ef7cafc61da60afe1c22db44b7e32a07cd735b812d2b7f4e99a52bc275e2",
+      "url": "https://sepolia.arbiscan.io/tx/0x6895ef7cafc61da60afe1c22db44b7e32a07cd735b812d2b7f4e99a52bc275e2"
+    },
+    {
+      "step": "mint-position-receipt",
+      "block": 335878652,
+      "status": 1,
+      "gasUsed": "596390"
+    },
+    {
+      "step": "position",
+      "id": "51",
+      "data": [
+        "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+        "0x86824192174b89333a4E39B3ee64631c744533cC",
+        "985353845318452066000",
+        "19551760800658013125605",
+        "50395176230443584",
+        "2"
+      ]
+    },
+    {
+      "step": "tusdc-balance-after-mint",
+      "tusdc": "9000.0"
+    },
+    {
+      "step": "note-split-fix",
+      "detail": "First split attempt called Positions.split directly and reverted NotCore (onlyCore). Fixed to core.split(positionId, 2), which forwards the currency minSplit."
+    },
+    {
+      "step": "split-position",
+      "hash": "0x67c5c7dbe3f01bec08de2860e6062c6acbe992c29224e9528b57a64d117126b9",
+      "url": "https://sepolia.arbiscan.io/tx/0x67c5c7dbe3f01bec08de2860e6062c6acbe992c29224e9528b57a64d117126b9"
+    },
+    {
+      "step": "split-position-receipt",
+      "block": 335878822,
+      "status": 1,
+      "gasUsed": "335698"
+    },
+    {
+      "step": "split-result",
+      "note": "split burns id 51 and mints fresh ids 52 and 53 (492.676922659226033 tUSDC collateral each)",
+      "part52": [
+        "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+        "0x86824192174b89333a4E39B3ee64631c744533cC",
+        "492676922659226033000",
+        "9775880400329006562802",
+        "50395176230443584",
+        "2"
+      ],
+      "part53": [
+        "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+        "0x86824192174b89333a4E39B3ee64631c744533cC",
+        "492676922659226033000",
+        "9775880400329006562803",
+        "50395176230443584",
+        "2"
+      ]
+    },
+    {
+      "step": "chain-state-before",
+      "mintPrice": "0.050399012",
+      "backing": "0.006145168735352424",
+      "issuanceCount": "20335723.305398605575999244"
+    },
+    {
+      "step": "positions-before",
+      "part1": [
+        "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+        "0x86824192174b89333a4E39B3ee64631c744533cC",
+        "492676922659226033000",
+        "9775880400329006562802",
+        "50395176230443584",
+        "2"
+      ],
+      "part2": [
+        "0xe73B91C56A18B4406200688c6Df1A5E9844b20B1",
+        "0x86824192174b89333a4E39B3ee64631c744533cC",
+        "492676922659226033000",
+        "9775880400329006562803",
+        "50395176230443584",
+        "2"
+      ]
+    },
+    {
+      "step": "redeem-position-half",
+      "hash": "0xbfc0cc3abba6ce815d564784ef61b3154d47dcc50dc8425ab43391b1334c0986",
+      "url": "https://sepolia.arbiscan.io/tx/0xbfc0cc3abba6ce815d564784ef61b3154d47dcc50dc8425ab43391b1334c0986"
+    },
+    {
+      "step": "redeem-position-half-receipt",
+      "block": 335879034,
+      "status": 1,
+      "gasUsed": "100789"
+    },
+    {
+      "step": "redeem-result",
+      "tusdcBefore": "9000.0",
+      "tusdcAfter": "9492.676922659226033",
+      "returned": "492.676922659226033"
+    },
+    {
+      "step": "close-position-half",
+      "hash": "0x8736f1d5eca24f4bee576201b2273d70c152e91a70f121eb972b2edbc6ffe5a6",
+      "url": "https://sepolia.arbiscan.io/tx/0x8736f1d5eca24f4bee576201b2273d70c152e91a70f121eb972b2edbc6ffe5a6"
+    },
+    {
+      "step": "close-position-half-receipt",
+      "block": 335879054,
+      "status": 1,
+      "gasUsed": "356891"
+    },
+    {
+      "step": "close-result",
+      "astrxBefore": "0.0",
+      "astrxAfter": "9775.880400329006562803",
+      "astrxReceived": "9775.880400329006562803",
+      "creditsBefore": "0.0",
+      "creditsAfter": "9775.880400329006562803",
+      "creditsEarned": "9775.880400329006562803"
+    },
+    {
+      "step": "vote-blocked",
+      "reason": "BadTarget()"
+    },
+    {
+      "step": "chain-state-after",
+      "mintPrice": "0.050399012",
+      "backing": "0.006171054953764656",
+      "issuanceCount": "20335723.305398605575999244"
+    },
+    {
+      "step": "vote-earlyphase2-check",
+      "detail": "After the finish run, EarlyPhase2 (subject 9, binary) was static-called with support=false, 10 credits: reverts NotActive() — the early-vote window is not open in cycle 1. The first vote attempt used subject 0 (TransferFee, median) which rejects against-votes with BadTarget(); subject 0 is not EarlyPhase2. No parameter-moving vote was cast: the only currently-active subjects are fee/scale votes that would move live parameters."
+    }
+  ],
+  "findings": [
+    "faucet.draw() must be called by the token contract, not by a user (NotRegistered otherwise) — mint via TestnetToken.mint().",
+    "Positions.split is onlyCore — split via core.split(positionId, parts).",
+    "Split burns the original position id and mints fresh ids.",
+    "Redeem returned the half collateral in full (492.676922659226033 tUSDC, no fee) — matches WP 5.1.",
+    "Close returned 9775.880400329006562803 ASTRX + the same in voting credits, and backing rose 0.00614517 -> 0.00617105 — matches WP 7.3/7.4.",
+    "Vote step could not be executed: EarlyPhase2 (subject 9) reverts NotActive() in cycle 1; no harmless vote exists right now without moving a live parameter."
+  ]
+}
